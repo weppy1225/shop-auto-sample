@@ -1,0 +1,9 @@
+# 꼭 필요한 것
+pillow
+numpy
+openpyxl
+playwright
+# 설치 뒤 한 번: python -m playwright install chromium
+
+# 선택: AI 배경 지우기 (흰색·회색 상품). 처음 실행 때 u2net 모델 약 170MB를 내려받음
+# rembg[cpu]

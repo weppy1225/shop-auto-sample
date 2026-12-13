@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>{{상품명}} 상세페이지 ({{@올리는곳}})</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e9e9; font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #222; }
+  .page { width: {{@너비}}px; margin: 0 auto; background: #fff; }
+  .sec { padding: 64px 48px; text-align: center; }
+  .sec + .sec { border-top: 1px solid #eee; }
+  .label { display: inline-block; font-size: 15px; letter-spacing: 4px; color: {{대표색}}; font-weight: 700; margin-bottom: 18px; }
+  h1 { font-size: 40px; line-height: 1.3; margin-bottom: 14px; }
+  h2 { font-size: 32px; margin-bottom: 30px; }
+  .lead { font-size: 21px; color: #666; margin-bottom: 36px; }
+  img.photo { width: 100%; display: block; border-radius: 6px; }
+  .photos img.photo + img.photo { margin-top: 24px; }
+  .price { margin-top: 36px; font-size: 22px; }
+  .price s { color: #999; margin-right: 12px; }
+  .price .rate { color: #e0452b; font-weight: 800; font-size: 30px; margin-right: 10px; }
+  .price .now { font-size: 36px; font-weight: 800; }
+  .points { text-align: left; }
+  .point { display: flex; gap: 22px; align-items: center; padding: 22px 0; border-bottom: 1px dashed #ddd; font-size: 22px; }
+  .point b { flex: none; width: 56px; height: 56px; border-radius: 50%; background: {{대표색}}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .colors { display: flex; justify-content: center; gap: 48px; }
+  .swatch { width: 120px; height: 120px; border-radius: 50%; border: 1px solid #ccc; margin: 0 auto 14px; }
+  .colors p { font-size: 21px; }
+  table { width: 100%; border-collapse: collapse; font-size: 20px; }
+  th, td { border-bottom: 1px solid #e3e3e3; padding: 16px 8px; }
+  th { background: #f4f4f4; }
+  .sizes td:first-child { font-weight: 700; }
+  .note { margin-top: 18px; font-size: 16px; color: #888; }
+  .spec th { width: 32%; text-align: left; padding-left: 20px; }
+  .spec td { text-align: left; padding-left: 20px; }
+  .guide { text-align: left; font-size: 19px; line-height: 1.7; }
+  .guide h3 { font-size: 22px; margin: 26px 0 8px; color: {{대표색}}; }
+</style>
+</head>
+<body>
+<div class="page">
+{{본문}}
+</div>
+</body>
+</html>

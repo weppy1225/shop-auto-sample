@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>2026-001 샘플 면티셔츠 1분 올리기</title><style>
+* { box-sizing: border-box; }
+body { font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; max-width: 860px; margin: 28px auto; padding: 0 16px; background: #f3f1ec; color: #1d1d1b; }
+h1 { font-size: 26px; margin: 0 0 6px; }
+.sub { color: #666; margin: 0 0 18px; }
+.steps { background: #fff8e6; border: 1px solid #f0dca8; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+section { background: #fff; border: 1px solid #e3ddd2; border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+section.done { opacity: .6; }
+h2 { font-size: 21px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 13px; padding: 3px 10px; border-radius: 20px; background: #eee; color: #555; font-weight: 500; }
+.badge.ok { background: #d9f2e0; color: #1d6b35; }
+.files { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.file { display: block; width: 130px; text-decoration: none; color: #333; font-size: 13px; text-align: center; word-break: break-all; }
+.file img { width: 130px; height: 130px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid #ddd; display: block; margin-bottom: 4px; }
+.file .doc { width: 130px; height: 130px; border-radius: 8px; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; font-size: 34px; background: #fafafa; margin-bottom: 4px; }
+label { font-weight: 700; font-size: 14px; display: block; margin: 10px 0 4px; }
+textarea { width: 100%; font: inherit; font-size: 14px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+button, a.btn { display: inline-block; padding: 9px 14px; border-radius: 8px; border: 0; background: #e8693a; color: #fff; font: inherit; font-size: 15px; text-decoration: none; cursor: pointer; }
+a.btn { background: #1d1d1b; }
+button.path { background: #6b6b6b; }
+.count { color: #888; font-size: 13px; margin-left: 6px; font-weight: 400; }
+</style><script>
+function copyText(btn, text) {
+  const done = () => { const t = btn.dataset.label || btn.textContent; btn.dataset.label = t; btn.textContent = '복사됨'; setTimeout(() => btn.textContent = t, 1500); };
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); }
+  else { fallback(text, done); }
+}
+function folderPath(rel) {
+  // 이 화면을 연 위치 기준으로 폴더 경로를 만든다 (내려받은 PC마다 다름)
+  let p = decodeURIComponent(new URL(rel, location.href).pathname);
+  if (/^\/[A-Za-z]:\//.test(p)) p = p.slice(1).replace(/\//g, '\\');
+  return p.replace(/[\\/]$/, '');
+}
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); ta.remove(); done();
+}
+</script></head><body>
+<h1>2026-001 샘플 면티셔츠 1분 올리기</h1>
+<p class="sub">상품 폴더 <code>products/2026-001_샘플_면티셔츠</code></p>
+<div class="steps">순서: ① 글 <b>복사</b> → ② <b>업로드 화면 열기</b> → ③ 파일 끌어다 놓고 붙여넣기 → ④ 다 올리면 Claude에게 <b>"쿠팡에 올렸어"</b>처럼 알려 주기 (주소가 있으면 같이)</div>
+<section class=""><h2>쿠팡 <span class="badge">아직 안 올림</span></h2>
+<div class="files">
+<a class="file" href="final/쿠팡_상세/검색어.txt" target="_blank"><div class="doc">📝</div>검색어.txt</a>
+<a class="file" href="final/쿠팡_상세/대표.jpg" target="_blank"><img src="final/쿠팡_상세/대표.jpg" alt="">대표.jpg</a>
+<a class="file" href="final/쿠팡_상세/상세_01.png" target="_blank"><img src="final/쿠팡_상세/상세_01.png" alt="">상세_01.png</a>
+<a class="file" href="final/쿠팡_상세/상세_02.png" target="_blank"><img src="final/쿠팡_상세/상세_02.png" alt="">상세_02.png</a>
+<a class="file" href="final/쿠팡_상세/상세_03.png" target="_blank"><img src="final/쿠팡_상세/상세_03.png" alt="">상세_03.png</a>
+<a class="file" href="final/쿠팡_상세/상품명.txt" target="_blank"><div class="doc">📝</div>상품명.txt</a>
+</div>
+<label>상품명<span class="count">40자</span></label><textarea id="t12" rows="2">SAMPLE BASIC 데일리 코튼 반팔 티셔츠 면 100% 세미 오버핏</textarea><div class="row"><button onclick="copyText(this, document.getElementById('t12').value)">상품명 복사</button></div>
+<label>검색어<span class="count">26자</span></label><textarea id="t13" rows="2">반팔티, 면티, 무지티, 오버핏티셔츠, 데일리티</textarea><div class="row"><button onclick="copyText(this, document.getElementById('t13').value)">검색어 복사</button></div>
+<div class="row">
+<button class="path" onclick="copyText(this, folderPath('final/쿠팡_상세/'))">폴더 경로 복사</button>
+<a class="btn" href="https://wing.coupang.com/" target="_blank">업로드 화면 열기</a>
+</div></section>
+<section class=""><h2>스마트스토어 <span class="badge">아직 안 올림</span></h2>
+<div class="files">
+<a class="file" href="final/스마트스토어_상세/검색어.txt" target="_blank"><div class="doc">📝</div>검색어.txt</a>
+<a class="file" href="final/스마트스토어_상세/대표.jpg" target="_blank"><img src="final/스마트스토어_상세/대표.jpg" alt="">대표.jpg</a>
+<a class="file" href="final/스마트스토어_상세/상세_01.png" target="_blank"><img src="final/스마트스토어_상세/상세_01.png" alt="">상세_01.png</a>
+<a class="file" href="final/스마트스토어_상세/상세_02.png" target="_blank"><img src="final/스마트스토어_상세/상세_02.png" alt="">상세_02.png</a>
+<a class="file" href="final/스마트스토어_상세/상세_03.png" target="_blank"><img src="final/스마트스토어_상세/상세_03.png" alt="">상세_03.png</a>
+<a class="file" href="final/스마트스토어_상세/상품명.txt" target="_blank"><div class="doc">📝</div>상품명.txt</a>
+</div>
+<label>상품명<span class="count">40자</span></label><textarea id="t27" rows="2">SAMPLE BASIC 데일리 코튼 반팔 티셔츠 면 100% 세미 오버핏</textarea><div class="row"><button onclick="copyText(this, document.getElementById('t27').value)">상품명 복사</button></div>
+<label>검색어<span class="count">26자</span></label><textarea id="t28" rows="2">반팔티, 면티, 무지티, 오버핏티셔츠, 데일리티</textarea><div class="row"><button onclick="copyText(this, document.getElementById('t28').value)">검색어 복사</button></div>
+<div class="row">
+<button class="path" onclick="copyText(this, folderPath('final/스마트스토어_상세/'))">폴더 경로 복사</button>
+<a class="btn" href="https://sell.smartstore.naver.com/" target="_blank">업로드 화면 열기</a>
+</div></section>
+<section class=""><h2>스레드 <span class="badge">아직 안 올림</span></h2>
+<div class="files">
+<a class="file" href="final/스레드_쿠파스/글.txt" target="_blank"><div class="doc">📝</div>글.txt</a>
+<a class="file" href="final/스레드_쿠파스/스레드.jpg" target="_blank"><img src="final/스레드_쿠파스/스레드.jpg" alt="">스레드.jpg</a>
+</div>
+<label>글<span class="count">295자</span></label><textarea id="t38" rows="16">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+
+여름 되면 흰 티 하나 사도 속이 비쳐서 결국 안 입게 되지 않아요?
+요즘 그래서 원단 두께부터 봐요.
+
+이건 20수 싱글이라 도톰한 편이고, 어깨가 살짝 내려온 세미 오버핏이라
+체형 크게 안 타고 툭 걸치기 좋더라고요.
+목 부분이 이중 립이라 몇 번 빨아도 덜 늘어나는 것도 좋았고요.
+
+색은 오트밀이랑 네이비 두 가지.
+저는 네이비가 더 손이 가요 🙂
+
+#반팔티추천
+
+https://example.com/partners/2026-001</textarea><div class="row"><button onclick="copyText(this, document.getElementById('t38').value)">글 복사</button></div>
+<div class="row">
+<button class="path" onclick="copyText(this, folderPath('final/스레드_쿠파스/'))">폴더 경로 복사</button>
+<a class="btn" href="https://www.threads.com/" target="_blank">업로드 화면 열기</a>
+</div></section>
+<section class=""><h2>일괄 등록 (예시) <span class="badge">아직 안 올림</span></h2>
+<div class="files">
+<a class="file" href="final/일괄등록_예시/2026-001_일괄등록.xlsx" target="_blank"><div class="doc">📊</div>2026-001_일괄등록.xlsx</a>
+</div>
+<div class="row">
+<button class="path" onclick="copyText(this, folderPath('final/일괄등록_예시/'))">폴더 경로 복사</button>
+</div></section>
+</body></html>

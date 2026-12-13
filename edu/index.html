@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼핑몰 자동화 사용법</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2433; --sub: #5b6475;
+    --line: #e2e5eb; --accent: #d9622b; --accent-soft: #fdeee6;
+    --ok: #1f8a4c; --ok-soft: #e6f5ec; --warn: #b5590f; --warn-soft: #fdf1e6;
+    --code: #f0f2f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px; line-height: 1.7;
+  }
+  header {
+    background: var(--ink); color: #fff; padding: 36px 24px 28px;
+  }
+  header .wrap { max-width: 980px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 30px; }
+  header p { margin: 0; color: #c9d1e0; }
+  nav {
+    position: sticky; top: 0; z-index: 10; background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    max-width: 980px; margin: 0 auto; padding: 0 16px;
+    display: flex; gap: 4px; overflow-x: auto;
+  }
+  nav a {
+    white-space: nowrap; padding: 12px 12px; color: var(--sub);
+    text-decoration: none; font-size: 15px; border-bottom: 3px solid transparent;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 24px 28px; margin: 20px 0; scroll-margin-top: 60px;
+  }
+  h2 { margin: 0 0 14px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num {
+    display: inline-flex; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 15px;
+    align-items: center; justify-content: center; flex: none;
+  }
+  h3 { font-size: 18px; margin: 22px 0 8px; }
+  p { margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f8; font-weight: 600; }
+  code {
+    background: var(--code); padding: 1px 6px; border-radius: 4px;
+    font-family: Consolas, "D2Coding", monospace; font-size: 14px;
+  }
+  pre {
+    background: #1d2433; color: #e6ebf3; padding: 14px 16px; border-radius: 8px;
+    overflow-x: auto; font-family: Consolas, "D2Coding", monospace; font-size: 14px; line-height: 1.6;
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+  .flow { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; align-items: stretch; }
+  .flow .step {
+    flex: 1 1 150px; background: var(--accent-soft); border-radius: 10px; padding: 14px 16px;
+    position: relative;
+  }
+  .flow .step b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .flow .arrow { align-self: center; color: var(--sub); font-size: 22px; }
+  .note, .warn, .tip {
+    border-radius: 8px; padding: 12px 16px; margin: 12px 0; font-size: 15px;
+  }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .tip { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+  .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+  .chat { margin: 14px 0; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 15px; }
+  .msg.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 3px; }
+  .msg.ai { align-self: flex-start; background: #eef0f4; border-bottom-left-radius: 3px; }
+  .msg .who { display: block; font-size: 12px; opacity: .75; margin-bottom: 2px; }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin: 6px 0; }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 6px; }
+  .badge {
+    display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px;
+    background: var(--ok-soft); color: var(--ok); font-weight: 600; vertical-align: middle;
+  }
+  footer { text-align: center; color: var(--sub); font-size: 13px; padding: 20px; }
+  @media print {
+    nav { display: none; }
+    section { break-inside: avoid; }
+    header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--ink); }
+    header p { color: var(--sub); }
+  }
+
+  .gallery { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0; }
+  .gallery figure { margin: 0; flex: 1 1 200px; max-width: 280px; }
+  .gallery.wide figure { max-width: 100%; flex-basis: 100%; }
+  .gallery img { width: 100%; aspect-ratio: 1 / 1; max-height: 360px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 8px; display: block; background: #fff; }
+  .gallery.wide img { max-height: 520px; aspect-ratio: auto; }
+  .gallery figcaption { font-size: 13px; color: var(--sub); text-align: center; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>쇼핑몰 자동화 사용법</h1>
+  <p>상품 사진과 정보를 한 번 넣으면, 쿠팡·스마트스토어·스레드처럼 올리는 곳마다 맞춘 글과 그림을 Claude Code로 만드는 방법</p>
+</div></header>
+<nav><div class="wrap">
+  <a href="#s1">한눈에 보기</a><a href="#s2">준비</a><a href="#s3">시작하기</a><a href="#s4">상품 모으기</a>
+  <a href="#s5">사진 합치기</a><a href="#s6">결과물 만들기</a><a href="#s7">확인·수정·완료</a><a href="#s8">1분 올리기</a>
+  <a href="#s9">올리는 곳 등록</a><a href="#s10">폴더</a><a href="#s11">주의할 점</a><a href="#s12">자주 묻는 질문</a>
+</div></nav>
+<main>
+
+<section id="s1">
+  <h2><span class="num">1</span>한눈에 보기</h2>
+  <p>같은 상품이라도 올리는 곳마다 필요한 것이 다릅니다. 쿠팡은 가로 780px 상세 이미지, 스마트스토어는 860px, 스레드는 500자 안의 짧은 글과 세로 사진.
+  이 샘플은 <b>상품 정보를 한 곳(info.md)에 모아 두고</b>, 올리는 곳마다 그곳 규칙에 맞춰 결과물을 만듭니다.</p>
+  <div class="flow">
+    <div class="step"><b>① 모으기</b>상품 사진과 정보<br><code>/collect</code> → products/</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>② 만들기</b>사진 합치기, 상세페이지, 글, 엑셀<br><code>/make</code> → review/</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>③ 확인하고 OK</b>통이미지로 바꿔 완료<br>→ final/ + 올리기.html</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>④ 1분 올리기</b>복사 → 화면 열기 → 끌어다 놓기<br>사람이 직접 올림</div>
+  </div>
+  <table>
+    <tr><th>쓰임새</th><th>모으는 것</th><th>올리는 곳</th><th>결과물</th></tr>
+    <tr><td>상세페이지형 (내가 파는 상품)</td><td>내 상품 사진, 상품 정보, 사이즈표</td><td>쿠팡, 스마트스토어</td><td>상세페이지 통이미지, 상품명, 검색어, 대표 사진, 일괄 등록 엑셀</td></tr>
+    <tr><td>스레드형 (쿠팡 파트너스)</td><td>파트너스 링크, 상품 정보, 사진</td><td>스레드</td><td>대가성 문구가 첫 줄인 글, 배경 합친 사진</td></tr>
+  </table>
+  <div class="note"><b>핵심 원칙 하나</b>: 모든 값은 상품마다 하나 있는 <code>info.md</code>에만 모읍니다.
+  고칠 때도 결과 파일이 아니라 info.md를 고치고 다시 만듭니다. 말로 고쳐 달라고 하면 Claude가 알아서 합니다.</div>
+  <div class="warn"><b>자동으로 올리지 않습니다.</b> 쇼핑몰·SNS 자동 올리기는 판매자 API 승인이 필요하고 잘못하면 계정이 막힐 수 있습니다.
+  대신 올릴 것을 모두 만들어 「1분 올리기」 화면에 모아 줍니다.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>준비</h2>
+  <table>
+    <tr><th>준비물</th><th>확인 방법</th><th>비고</th></tr>
+    <tr><td>Python 3.10 이상</td><td><code>python --version</code></td><td></td></tr>
+    <tr><td>Git</td><td><code>git --version</code></td><td></td></tr>
+    <tr><td>Claude Code</td><td><code>claude --version</code></td><td>Claude 유료 요금제 또는 API 키 필요</td></tr>
+  </table>
+  <p>파이썬 패키지는 한 번만 설치합니다.</p>
+<pre><code>pip install -r requirements.txt
+python -m playwright install chromium</code></pre>
+  <table>
+    <tr><th>패키지</th><th>하는 일</th></tr>
+    <tr><td>pillow, numpy</td><td>사진 배경 지우기, 배경과 합치기</td></tr>
+    <tr><td>playwright</td><td>상세페이지 HTML을 통이미지(PNG)로 찍기</td></tr>
+    <tr><td>openpyxl</td><td>일괄 등록 엑셀 채우기</td></tr>
+    <tr><td>rembg (선택)</td><td>AI 배경 지우기. 흰색·회색 상품일 때만. <code>pip install "rembg[cpu]"</code>, 처음 실행 때 모델 약 170MB 내려받음</td></tr>
+  </table>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>시작하기</h2>
+<pre><code>git clone https://github.com/weppy1225/shop-auto-sample.git
+cd shop-auto-sample
+claude</code></pre>
+  <p>Claude가 켜지면 <b>사용 순서와 지금 상태</b>(올리는 곳, 이미지 모음, 상품)가 먼저 나옵니다. 무엇을 할지 모르겠으면 그 안내의 <b>[다음 할 일]</b>을 보면 됩니다.</p>
+  <h3>먼저 완성 예시 보기</h3>
+  <div class="gallery">
+    <figure><img src="../products/2026-001_샘플_면티셔츠/final/쿠팡_상세/상세_01.png" alt="쿠팡 상세 1"><figcaption>쿠팡 상세 통이미지 (1/3)</figcaption></figure>
+    <figure><img src="../products/2026-001_샘플_면티셔츠/final/쿠팡_상세/상세_03.png" alt="쿠팡 상세 3"><figcaption>사이즈표·정보·안내 (3/3)</figcaption></figure>
+    <figure><img src="../products/2026-002_샘플_텀블러/final/스레드_쿠파스/스레드.jpg" alt="스레드 사진"><figcaption>스레드용 사진 (4:5)</figcaption></figure>
+  </div>
+  <p>파일 위치: <code>products/2026-001_샘플_면티셔츠/올리기.html</code> (1분 올리기 화면), <code>products/…/final/</code> (완료본)</p>
+  <div class="tip"><b>5분 연습</b>: 입력창에 <code>/make 2026-001 스마트스토어_상세</code> 라고 적어 보세요. 샘플 티셔츠의 스마트스토어 상세페이지를 처음부터 다시 만듭니다.</div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>상품 모으기 <code>/collect</code></h2>
+  <ol class="steps">
+    <li>상품 사진을 <code>inbox/</code> 에 넣거나 대화창에 끌어다 놓습니다. 흰색·회색 <b>단색 배경</b>에서 찍은 사진이면 배경 지우기가 잘 됩니다.</li>
+    <li><code>/collect</code> 또는 "새 상품 등록해줘"라고 말합니다.</li>
+    <li>Claude가 모으는 방식을 묻습니다. <b>내상품</b>(내가 파는 상품) 또는 <b>파트너스상품</b>(쿠팡 파트너스).</li>
+    <li>상품번호(예: 2026-003)를 제안하면 확인하고, 묻는 값(상품명, 가격, 소재, 사이즈…)에 답합니다. <b>사이즈·가격은 Claude가 짐작하지 않고 꼭 묻습니다.</b></li>
+    <li><code>products/2026-003_이름/</code> 폴더와 <code>info.md</code>가 생깁니다.</li>
+  </ol>
+  <h3>info.md 모습 (일부)</h3>
+<pre><code># 2026-001 샘플 면티셔츠
+모으기: 내상품
+올리는 곳: 쿠팡_상세 v1, 스마트스토어_상세 v1, 스레드_쿠파스 v1
+상태: 완료
+
+| 항목 | 값 | 출처 |
+| 상품명 | 데일리 코튼 반팔 티셔츠 | 대화 |
+| 판매가 | 19900 | 대화 |
+| 상호 | 샘플상점 | 가게정보 |
+
+## 표: 사이즈 (단위: cm)
+| 사이즈 | 총장 | 어깨너비 | 가슴단면 | 소매길이 |
+| S | 66 | 48 | 52 | 20 |</code></pre>
+  <p>가게 이름, 배송·반품 안내처럼 늘 같은 값은 <code>shop/가게정보.md</code> 에서 자동으로 들어갑니다.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>사진 합치기</h2>
+  <p>상품 사진은 이미 있고, 원하는 것은 <b>상품을 돋보이게 하는 배경이나 모델</b>입니다. 상품 사진의 배경을 지우고, <code>library/</code> 이미지 모음의 배경·모델·소품과 합칩니다.</p>
+  <div class="gallery">
+    <figure><img src="../products/2026-001_샘플_면티셔츠/photos/앞면_오트밀.jpg" alt="원본"><figcaption>원본 (회색 촬영 배경)</figcaption></figure>
+    <figure><img src="../products/2026-001_샘플_면티셔츠/images/대표.jpg" alt="대표"><figcaption>베이지벽 + 화분</figcaption></figure>
+    <figure><img src="../products/2026-001_샘플_면티셔츠/images/상세_1.jpg" alt="상세1"><figcaption>나무바닥 + 옷걸이</figcaption></figure>
+    <figure><img src="../products/2026-001_샘플_면티셔츠/images/상세_3.jpg" alt="상세3"><figcaption>콘크리트 + 마네킹</figcaption></figure>
+  </div>
+  <table>
+    <tr><th>단계</th><th>누가</th><th>설명</th></tr>
+    <tr><td>배경 지우기</td><td>도구</td><td>단색 촬영 배경은 바로 지움(설치 필요 없음). 흰색·회색 상품은 AI 배경 지우기(rembg)</td></tr>
+    <tr><td>배경 고르기</td><td>Claude</td><td><code>library/목록.md</code> 의 분위기·어울리는 상품을 보고 고르고, 이유를 한 줄로 알려 줌</td></tr>
+    <tr><td>합치기</td><td>도구</td><td>크기, 위치, 그림자를 맞춰 올리는 곳 크기로 저장 (대표 1000×1000, 스레드 1080×1350)</td></tr>
+    <tr><td>확인</td><td>Claude + 나</td><td>테두리가 깨끗한지, 상품 크기가 알맞은지 봄. 마음에 안 들면 "배경 바꿔줘"</td></tr>
+  </table>
+  <div class="note">모음에 맞는 배경이 없으면 직접 찍거나 만들어 <code>library/</code> 에 넣고 <code>목록.md</code> 에 한 줄 적은 뒤 씁니다.
+  모델 사진 <b>옆이나 위에 배치</b>하는 것까지 됩니다. 옷을 모델에게 <b>입히는</b> 것은 합치기로는 자연스럽게 안 되므로, 품질이 부족하면 그때 이미지 AI를 붙입니다.</div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>결과물 만들기 <code>/make</code></h2>
+  <div class="chat">
+    <div class="msg me"><span class="who">나</span>/make 2026-001 쿠팡_상세</div>
+    <div class="msg ai"><span class="who">Claude</span>쿠팡 상세에 필요한 항목은 모두 있어요. 대표 사진은 베이지벽 배경으로 합칠게요 (따뜻하고 차분한 분위기가 오트밀 색과 맞아요).</div>
+    <div class="msg ai"><span class="who">Claude</span>초안을 만들었어요. 점검 27개 모두 통과했어요.<br>| 쿠팡_상세 | 상세.html | 사이즈표 4줄 일치 |<br>| 쿠팡_상세 | 상품명.txt | 40자 / 100자 |<br>review/쿠팡_상세/상세.html 을 더블클릭해서 확인해 주세요.</div>
+    <div class="msg me"><span class="who">나</span>할인율 표시는 빼 줘</div>
+    <div class="msg ai"><span class="who">Claude</span>info.md 를 고치고 다시 만들었어요. 다시 확인해 주세요.</div>
+    <div class="msg me"><span class="who">나</span>OK</div>
+    <div class="msg ai"><span class="who">Claude</span>상세페이지를 통이미지 3장(780px)으로 바꿔 final/ 에 넣었어요. 올리기.html 을 열어 올려 주세요.</div>
+  </div>
+  <h3>올리는 곳마다 만들어지는 것</h3>
+  <table>
+    <tr><th>올리는 곳</th><th>결과물</th><th>점검</th></tr>
+    <tr><td>쿠팡_상세</td><td>상세페이지(780px), 상품명, 검색어, 대표 사진</td><td>사이즈표 숫자, 상품명 100자, 상품명에 사이즈·색상 없음, 대표 1000×1000</td></tr>
+    <tr><td>스마트스토어_상세</td><td>상세페이지(860px), 상품명, 검색어, 대표 사진</td><td>쿠팡과 같음</td></tr>
+    <tr><td>스레드_쿠파스</td><td>글(대가성 문구 + 본문 + 링크), 사진</td><td>첫 줄 대가성 문구, 500자, 과장 표현, 1080×1350</td></tr>
+    <tr><td>일괄등록_예시</td><td>일괄 등록 엑셀 (<b>가짜 양식</b>)</td><td>사이즈 행 수</td></tr>
+  </table>
+  <p>스레드 글은 Claude가 <code>rules.md</code> 의 「말투」(첫 문장, 길이, 해시태그, 하지 않을 것)대로 써서 info.md 에 넣습니다.</p>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>확인·수정·완료</h2>
+  <table>
+    <tr><th>단계</th><th>누가</th><th>보는 것</th></tr>
+    <tr><td>① 기계 점검</td><td>check.py</td><td>빈 칸, 필수 항목, 글자 수, 금지어, 첫 줄 문구, 그림 크기, 사이즈표 숫자, 다른 상품 이름 흔적</td></tr>
+    <tr><td>② Claude 검토</td><td>Claude</td><td>올리는 곳별 <code>checklist.md</code>: 가격 계산, 과장 표현, 사진 색, 옵션</td></tr>
+    <tr><td>③ 내 확인</td><td>나</td><td><code>review/…/상세.html</code> 을 브라우저로 열어 모양과 내용 확인</td></tr>
+  </table>
+  <ul>
+    <li>고칠 곳은 <b>말로</b>: "한줄소개 바꿔줘", "배경 흰대리석으로", "특징 순서 바꿔줘"</li>
+    <li>괜찮으면 <b>"OK"</b> → 상세 HTML이 <b>글자와 사진이 붙은 통이미지</b>로 바뀝니다. 너무 길면 조각 경계에서 나눠 <code>상세_01.png</code>, <code>상세_02.png</code> … 로 저장합니다.</li>
+    <li>통이미지가 된 뒤에는 글자를 고칠 수 없습니다. 고칠 때는 다시 말로 → info.md → 다시 만들기.</li>
+    <li>점검 문제가 남아 있으면 완료되지 않습니다.</li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2><span class="num">8</span>1분 올리기</h2>
+  <p>완료하면 상품 폴더에 <code>올리기.html</code> 이 생깁니다. 더블클릭하면 올리는 곳마다 한 칸씩 보입니다.</p>
+  <div class="gallery wide">
+    <figure><img src="img/올리기화면.png" alt="1분 올리기 화면"><figcaption>1분 올리기 화면 (샘플 면티셔츠)</figcaption></figure>
+  </div>
+  <ol class="steps">
+    <li><b>복사</b> 버튼으로 상품명·검색어·글을 복사합니다.</li>
+    <li><b>업로드 화면 열기</b>로 판매자센터나 스레드를 엽니다.</li>
+    <li>파일 고르기 창이 뜨면 <b>폴더 경로 복사</b>를 눌러 주소 칸에 붙여 넣고, 올릴 파일을 고릅니다. (또는 폴더에서 끌어다 놓기)</li>
+    <li>다 올리면 Claude에게 <b>"쿠팡에 올렸어 (주소)"</b>라고 알려 줍니다. 화면에 '올림'이 표시되고 기록이 남습니다.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="num">9</span>올리는 곳 등록 <code>/new-channel</code></h2>
+  <p>샘플의 상세페이지 디자인은 새로 만든 것입니다. <b>내가 지금 쓰는 디자인</b>이나 <b>실제 일괄 등록 양식</b>으로 바꾸려면 등록합니다.</p>
+  <table>
+    <tr><th>등록할 것</th><th>inbox/ 에 넣을 원본</th><th>Claude가 하는 일</th></tr>
+    <tr><td>상세페이지</td><td>지금 쓰는 상세페이지 2~3개 (원본 파일이나 캡처)</td><td>조각으로 나눠 색·글꼴·순서를 맞춘 틀, 샘플로 찍어 원본과 비교</td></tr>
+    <tr><td>일괄 등록 엑셀</td><td>판매자센터에서 내려받은 <b>빈</b> 양식</td><td>칸마다 넣을 값을 표로 확인받고 <code>{{항목}}</code> 자리표시를 넣은 틀</td></tr>
+    <tr><td>SNS 글</td><td>반응이 좋았던 내 글 3개 정도</td><td>말투 규칙(첫 문장, 길이, 해시태그)을 정리해 확인받음</td></tr>
+  </table>
+  <div class="note">쇼핑몰 규칙 숫자(이미지 크기, 글자 수)는 찾아서 확인한 것만 적고 출처를 남깁니다. 못 찾으면 "확인 필요"라고 적습니다.
+  등록된 버전은 고치지 않고, 바뀌면 v2, v3으로 쌓습니다.</div>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>폴더</h2>
+<pre><code>shop-auto-sample/
+├ shop/가게정보.md            ← 상호, 배송·반품 안내, 파트너스 문구 (모든 곳 공통)
+├ library/                    ← 합칠 이미지 모음 (배경/ 모델/ 소품/ + 목록.md)
+├ sources/                    ← 모으는 방식 (내상품.md, 파트너스상품.md)
+├ channels/&lt;올리는곳&gt;/
+│ ├ checklist.md              ← 검토 목록 (계속 늘림)
+│ └ v1/ original/ template/ rules.md
+├ products/&lt;상품번호&gt;_&lt;이름&gt;/
+│ ├ info.md                   ← 이 상품의 유일한 기준
+│ ├ photos/                   ← 원본 사진 (고치지 않음)
+│ ├ images/                   ← 배경 합친 사진
+│ ├ review/&lt;올리는곳&gt;/        ← 초안
+│ ├ final/&lt;올리는곳&gt;/         ← 완료본
+│ ├ 올리기.html               ← 1분 올리기 화면
+│ └ log.md                    ← 기록
+├ inbox/                      ← 받은 파일
+└ .claude/skills/             ← /collect, /make, /new-channel 과 도구</code></pre>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>주의할 점</h2>
+  <table>
+    <tr><th>주의</th><th>이유</th></tr>
+    <tr><td>결과 파일을 직접 고치지 않기</td><td>다시 만들면 사라집니다. 말로 고치면 Claude가 info.md를 고칩니다</td></tr>
+    <tr><td>사이즈·가격은 사람이 한 번 더 보기</td><td>점검은 상세페이지가 info.md와 같은지만 봅니다. info.md 값 자체가 맞는지는 사람이 봅니다</td></tr>
+    <tr><td>쿠팡 파트너스 글은 대가성 문구가 첫 줄</td><td>추천·보증 광고 표시 기준. 틀이 넣고 점검이 확인합니다. 문구를 줄이거나 바꾸지 않습니다</td></tr>
+    <tr><td>남의 사진·글 쓰지 않기</td><td>저작권. library/ 에는 직접 찍었거나 허락받은 사진만, 모델은 상업적 사용 동의를 받은 것만</td></tr>
+    <tr><td>AI로 만든 사진은 표시</td><td>실제 사용 사진처럼 보이면 소비자를 속이는 광고가 될 수 있습니다</td></tr>
+    <tr><td>상품 자료가 든 저장소는 비공개</td><td>가격, 마진, 상품 사진은 회사 자료입니다</td></tr>
+    <tr><td>쇼핑몰 규칙은 판매자센터에서 다시 확인</td><td>상세 가로(쿠팡 780, 스마트스토어 860)는 카페24 권장 표 기준, 상품명 글자 수와 조각 높이는 공식 출처를 못 찾아 "확인 필요"로 둠</td></tr>
+  </table>
+</section>
+
+<section id="s12">
+  <h2><span class="num">12</span>자주 묻는 질문</h2>
+  <details><summary>배경이 깨끗하게 안 지워져요</summary>
+    <p>흰색·회색 상품이 회색 배경에서 찍히면 기본 방식으로는 상품까지 지워질 수 있습니다. Claude에게 "AI 배경 지우기로 해줘"라고 하면
+    rembg로 바꿉니다(설치 필요). 이미 배경을 지운 PNG를 <code>photos/</code> 에 넣어도 됩니다.</p></details>
+  <details><summary>상세페이지 디자인을 바꾸고 싶어요</summary>
+    <p>지금 쓰는 상세페이지를 <code>inbox/</code> 에 넣고 <code>/new-channel</code>. 새 버전(v2)으로 등록되고, 이미 만든 상품은 예전 디자인 그대로 남습니다.</p></details>
+  <details><summary>일괄 등록 엑셀은 왜 '예시'예요?</summary>
+    <p>샘플에는 진짜 쿠팡·스마트스토어 양식을 넣지 않았습니다. 판매자센터에서 빈 양식을 내려받아 <code>/new-channel</code> 로 등록하면 같은 방식으로 채워집니다.</p></details>
+  <details><summary>자동으로 올려 줄 수는 없나요?</summary>
+    <p>판매자 API 승인과 계정 연결이 필요하고, 잘못 올리면 계정이 제재될 수 있어 이 샘플에서는 하지 않습니다. 1분 올리기 화면으로 손으로 올리는 시간을 줄입니다.</p></details>
+  <details><summary>모델 사진에 옷을 입힐 수 있나요?</summary>
+    <p>합치기로는 모델 옆이나 위에 배치하는 것까지입니다. 입히는 것은 이미지 AI가 필요하고, 실제와 다르게 나오면 반품·오인 문제가 있어 품질을 보고 나중에 붙입니다.</p></details>
+  <details><summary>Mac에서도 되나요?</summary>
+    <p>도구는 Python이라 대부분 동작합니다. 명령의 <code>python</code> 을 <code>python3</code> 으로 바꿔 쓰세요.</p></details>
+</section>
+
+</main>
+<footer>shop-auto-sample · 가게·상품·사진은 모두 가짜입니다 · 짝이 되는 샘플: docs-auto-sample</footer>
+</body>
+</html>

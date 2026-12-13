@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>2026-002 샘플 텀블러 1분 올리기</title><style>
+* { box-sizing: border-box; }
+body { font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; max-width: 860px; margin: 28px auto; padding: 0 16px; background: #f3f1ec; color: #1d1d1b; }
+h1 { font-size: 26px; margin: 0 0 6px; }
+.sub { color: #666; margin: 0 0 18px; }
+.steps { background: #fff8e6; border: 1px solid #f0dca8; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+section { background: #fff; border: 1px solid #e3ddd2; border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+section.done { opacity: .6; }
+h2 { font-size: 21px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 13px; padding: 3px 10px; border-radius: 20px; background: #eee; color: #555; font-weight: 500; }
+.badge.ok { background: #d9f2e0; color: #1d6b35; }
+.files { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.file { display: block; width: 130px; text-decoration: none; color: #333; font-size: 13px; text-align: center; word-break: break-all; }
+.file img { width: 130px; height: 130px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid #ddd; display: block; margin-bottom: 4px; }
+.file .doc { width: 130px; height: 130px; border-radius: 8px; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; font-size: 34px; background: #fafafa; margin-bottom: 4px; }
+label { font-weight: 700; font-size: 14px; display: block; margin: 10px 0 4px; }
+textarea { width: 100%; font: inherit; font-size: 14px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+button, a.btn { display: inline-block; padding: 9px 14px; border-radius: 8px; border: 0; background: #e8693a; color: #fff; font: inherit; font-size: 15px; text-decoration: none; cursor: pointer; }
+a.btn { background: #1d1d1b; }
+button.path { background: #6b6b6b; }
+.count { color: #888; font-size: 13px; margin-left: 6px; font-weight: 400; }
+</style><script>
+function copyText(btn, text) {
+  const done = () => { const t = btn.dataset.label || btn.textContent; btn.dataset.label = t; btn.textContent = '복사됨'; setTimeout(() => btn.textContent = t, 1500); };
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); }
+  else { fallback(text, done); }
+}
+function folderPath(rel) {
+  // 이 화면을 연 위치 기준으로 폴더 경로를 만든다 (내려받은 PC마다 다름)
+  let p = decodeURIComponent(new URL(rel, location.href).pathname);
+  if (/^\/[A-Za-z]:\//.test(p)) p = p.slice(1).replace(/\//g, '\\');
+  return p.replace(/[\\/]$/, '');
+}
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); ta.remove(); done();
+}
+</script></head><body>
+<h1>2026-002 샘플 텀블러 1분 올리기</h1>
+<p class="sub">상품 폴더 <code>products/2026-002_샘플_텀블러</code></p>
+<div class="steps">순서: ① 글 <b>복사</b> → ② <b>업로드 화면 열기</b> → ③ 파일 끌어다 놓고 붙여넣기 → ④ 다 올리면 Claude에게 <b>"쿠팡에 올렸어"</b>처럼 알려 주기 (주소가 있으면 같이)</div>
+<section class=""><h2>스레드 <span class="badge">아직 안 올림</span></h2>
+<div class="files">
+<a class="file" href="final/스레드_쿠파스/글.txt" target="_blank"><div class="doc">📝</div>글.txt</a>
+<a class="file" href="final/스레드_쿠파스/스레드.jpg" target="_blank"><img src="final/스레드_쿠파스/스레드.jpg" alt="">스레드.jpg</a>
+</div>
+<label>글<span class="count">274자</span></label><textarea id="t8" rows="15">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+
+사무실 책상에 컵 두 개씩 올려 두는 사람 저예요.
+아침엔 커피, 오후엔 물… 그러다 하나로 정리했어요.
+
+뚜껑에 손잡이가 달려 있어서 손가락 하나로 들고 다니기 편하고,
+500ml인데 차 컵홀더에도 쏙 들어가요.
+민트 색이라 책상 위에 두면 은근 기분 전환도 되고요.
+
+컵 여러 개 굴리는 분들한테 하나 추천해요 🙂
+
+#텀블러추천
+
+https://example.com/partners/2026-002</textarea><div class="row"><button onclick="copyText(this, document.getElementById('t8').value)">글 복사</button></div>
+<div class="row">
+<button class="path" onclick="copyText(this, folderPath('final/스레드_쿠파스/'))">폴더 경로 복사</button>
+<a class="btn" href="https://www.threads.com/" target="_blank">업로드 화면 열기</a>
+</div></section>
+</body></html>

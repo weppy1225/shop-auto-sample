@@ -1,0 +1,17 @@
+# 엑셀이 파일을 열 때 만드는 임시 파일
+~$*
+*.tmp
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+
+# API 키 (사용자가 직접 넣음)
+.env
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 배경 지우기 중간 파일 (다시 만들 수 있음)
+products/*/images/누끼/
